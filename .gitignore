@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env.*
+
+# Build artifacts
+dist/
+build/
+server/dist/
+
+# Ignored from commit per request
+explanations/
+
+# OS Files
+.DS_Store
