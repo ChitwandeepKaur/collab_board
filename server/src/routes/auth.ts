@@ -1,13 +1,15 @@
 import { Router } from 'express';
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import jwt from 'jwt-simple'; // We'll use jsonwebtoken, wait I installed jsonwebtoken. Let's fix this import inside.
 import * as jsonwebtoken from 'jsonwebtoken';
 
 const router = Router();
 const prisma = new PrismaClient();
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
+const JWT_SECRET = process.env.JWT_SECRET ?? '';
 
+if (JWT_SECRET.length < 32) {
+  throw new Error('A secure JWT_SECRET must be configured');
+}
 router.post('/register', async (req, res) => {
   try {
     const { email, name, password } = req.body;
